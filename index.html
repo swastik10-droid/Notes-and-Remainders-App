@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Notes And Reminders</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Personal Dashboard</h1>
+        <p>Organize your thoughts and manage your tasks.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard statistics -->
+        <section class="stats">
+            <div class="stat-card">
+                <h2 id="totalNotes">0</h2>
+                <p>Total Notes</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalReminders">0</h2>
+                <p>Total Reminders</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="completedReminders">0</h2>
+                <p>Completed Tasks</p>
+            </div>
+        </section>
+
+        <!-- NOTES SECTION -->
+        <section class="section">
+            <h2>My Notes</h2>
+
+            <form id="noteForm">
+                <input type="hidden" id="noteId">
+
+                <input type="text" id="noteTitle" placeholder="Enter note title" required>
+
+                <select id="noteCategory">
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Ideas">Ideas</option>
+                </select>
+
+                <textarea id="noteContent" placeholder="Write your note here..." required></textarea>
+
+                <button type="submit" id="noteSubmit">
+                    Add Note
+                </button>
+
+                <button type="button" id="cancelNoteEdit" class="cancel-btn" hidden>
+                    Cancel
+                </button>
+            </form>
+
+            <input type="text" id="noteSearch" placeholder="Search notes..." class="search-box">
+
+            <div id="notesContainer" class="notes-container">
+                <!-- Notes will appear here -->
+            </div>
+        </section>
+
+        <!-- REMINDERS SECTION -->
+        <section class="section">
+            <h2>My Reminders</h2>
+
+            <form id="reminderForm">
+                <input type="hidden" id="reminderId">
+
+                <input type="text" id="reminderTitle" placeholder="Enter task name" required>
+
+                <label for="reminderDate">Reminder Date:</label>
+                <input type="date" id="reminderDate" required>
+
+                <label for="reminderTime">Reminder Time:</label>
+                <input type="time" id="reminderTime" required>
+
+                <button type="submit" id="reminderSubmit">
+                    Add Reminder
+                </button>
+
+                <button type="button" id="cancelReminderEdit" class="cancel-btn" hidden>
+                    Cancel
+                </button>
+            </form>
+
+            <div class="filter-buttons">
+                <button type="button" data-filter="all" class="active">
+                    All
+                </button>
+
+                <button type="button" data-filter="pending">
+                    Pending
+                </button>
+
+                <button type="button" data-filter="completed">
+                    Completed
+                </button>
+            </div>
+
+            <input type="text" id="reminderSearch" placeholder="Search reminders..." class="search-box">
+
+            <div id="remindersContainer">
+                <!-- Reminders will appear here -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Personal Notes And Reminders App | Made with HTML, CSS And JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
